@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강기연 | ARCHITECT OF NARRATIVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#0a0a0a',
+                        'brand-paper': '#f5f5f7',
+                        'brand-accent': '#ff69b4',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-overlay {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-accent selection:text-brand-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-8 bg-gradient-to-b from-brand-bg to-transparent">
+        <a href="#" class="text-xl font-serif tracking-tight flex items-center gap-2 group">
+            <span class="w-8 h-8 rounded-full border-2 border-brand-accent flex items-center justify-center text-xs font-bold transition-all group-hover:bg-brand-accent group-hover:text-brand-bg">K</span>
+            <span class="opacity-80 group-hover:opacity-100 transition-opacity uppercase tracking-tighter">KANG GI YEON</span>
+        </a>
+        <div class="flex gap-8 text-[10px] uppercase tracking-[0.4em] font-bold">
+            <a href="#about" class="hover:text-brand-accent transition-colors">Story</a>
+            <a href="#works" class="hover:text-brand-accent transition-colors">Works</a>
+            <a href="#blog" class="hover:text-brand-accent transition-colors">Insights</a>
+            <a href="#contact" class="hover:text-brand-accent transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen flex flex-col items-center justify-center overflow-hidden px-6">
+        <div id="hero-content" class="text-center z-10 transition-all duration-75">
+            <div class="mb-6 flex items-center justify-center gap-4 text-brand-accent">
+                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                <span class="text-xs uppercase tracking-[0.3em] font-semibold">ARCHITECT OF NARRATIVE</span>
+                <i data-lucide="move-3d" class="w-5 h-5"></i>
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl font-serif mb-8 leading-[1.2]">
+                당신의 이야기는 기획이 되고,<br />
+                <span class="italic text-brand-accent">우리의 콘텐츠</span>는 현상이 된다.
+            </h1>
+            
+            <p class="max-w-xl mx-auto text-lg text-brand-paper/60 font-light leading-relaxed mb-8">
+                경험의 맥락을 설계하고 브랜드의 가치를 증명하는 기획자, 강기연입니다.
+            </p>
+
+            <div class="inline-block px-6 py-3 rounded-full bg-white/5 border border-white/10 text-sm italic text-brand-accent/80">
+                "서사의 설계자, 강기연의 공간에 오신 것을 환영합니다."
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[radial-gradient(circle_at_center,rgba(255,105,180,0.08)_0%,transparent_70%)]"></div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-brand-paper/30 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative aspect-[4/5] max-w-sm mx-auto bg-white/5 rounded-2xl overflow-hidden shadow-2xl shadow-brand-accent/10 reveal">
+                <img 
+                    src="profile.png.jpg" 
+                    alt="강기연 프로필" 
+                    class="w-full h-full object-cover object-top transition-all duration-700 hover:scale-110"
+                    onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800'"
+                    referrerpolicy="no-referrer"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-bg/40 to-transparent pointer-events-none"></div>
+            </div>
+            
+            <div>
+                <div class="flex items-center gap-4 mb-8 text-brand-accent reveal">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                    <h2 class="text-sm uppercase tracking-widest font-bold">The Marketer</h2>
+                </div>
+                <h3 class="text-2xl md:text-4xl font-serif mb-8 leading-tight reveal">
+                    당신의 이야기는 기획이 되고,<br />우리의 콘텐츠는 현상이 된다.
+                </h3>
+                <div class="space-y-6 text-brand-paper/70 leading-relaxed font-light reveal">
+                    <p>
+                        안녕하세요, 경험의 맥락을 설계하고 브랜드의 가치를 증명하는 기획자 강기연입니다. 
+                        저는 단순히 보기에 좋은 홍보를 넘어, 보이지 않는 서사를 찾아내어 소비자의 삶에 스며드는 '이야기'를 디자인합니다.
+                    </p>
+                    <p>
+                        학생회장으로서 증명한 리더십과 문제 해결 능력은 저의 기획을 더욱 견고하게 만듭니다. 
+                        탄탄한 논리로 설계하고 감각적인 스토리텔링으로 마감하는 것, 그것이 제가 지향하는 기획의 본질입니다.
+                    </p>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-2 gap-8 border-t border-white/10 pt-12">
+                    <div class="reveal">
+                        <h4 class="text-xs uppercase tracking-widest text-brand-accent mb-4">Core Skills</h4>
+                        <ul class="text-sm space-y-2 text-brand-paper/60 uppercase font-mono font-bold tracking-tighter">
+                            <li>Narrative Strategy</li>
+                            <li>Experience Design</li>
+                            <li>Visual Communication</li>
+                            <li>Humanistic Contents</li>
+                        </ul>
+                    </div>
+                    <div class="reveal">
+                        <h4 class="text-xs uppercase tracking-widest text-brand-accent mb-4">Experience</h4>
+                        <ul class="text-sm space-y-2 text-brand-paper/60">
+                            <li>Award Winner: Univ. Contest</li>
+                            <li>Student Council President</li>
+                            <li>Branded Content Planning</li>
+                            <li>Local Festival Branding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="py-32 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                <div>
+                    <div class="flex items-center gap-4 mb-6 text-brand-accent reveal">
+                        <i data-lucide="box" class="w-6 h-6"></i>
+                        <h2 class="text-sm uppercase tracking-widest font-bold">The Projects</h2>
+                    </div>
+                    <h3 class="text-4xl md:text-6xl font-serif leading-tight reveal">창조적 기획으로<br />브랜드의 서사를 짓다</h3>
+                </div>
+                <div class="flex gap-6 text-xs font-mono reveal">
+                    <div class="flex flex-col"><span class="text-brand-accent">2025</span><span>Active Projects</span></div>
+                    <div class="flex flex-col opacity-30"><span>2024</span><span>Archived</span></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="works-grid">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-4 mb-16 text-brand-accent reveal">
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+            <h2 class="text-sm uppercase tracking-widest font-bold">The Insights</h2>
+        </div>
+        
+        <div class="space-y-12" id="insights-grid">
+            <!-- Injected via JS -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 bg-brand-accent text-brand-bg">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-12 inline-block p-4 rounded-full border-2 border-brand-bg/20 reveal">
+                <i data-lucide="mail" class="w-12 h-12"></i>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-serif mb-8 reveal">새로운 서사가 필요한 곳이라면<br />어디든 환영입니다.</h2>
+            <p class="text-xl mb-12 opacity-80 max-w-2xl mx-auto reveal">
+                기획자 강기연과 함께 브랜드의 다음 페이지를 써 내려가고 싶다면 연락 주세요.
+            </p>
+            
+            <div class="space-y-12 mb-24 text-xl md:text-2xl font-serif reveal">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest opacity-60 block mb-4 font-sans font-bold">Email</span>
+                    <a href="mailto:gfdsa0415@gmail.com" class="hover:opacity-60 transition-opacity border-b border-brand-bg pb-2 leading-relaxed">
+                        gfdsa0415@gmail.com
+                    </a>
+                </div>
+                <div class="flex flex-col md:flex-row justify-center gap-12 md:gap-24">
+                  <div>
+                      <span class="text-[10px] uppercase tracking-widest opacity-60 block mb-4 font-sans font-bold">Contact</span>
+                      <a href="tel:010-8883-4163" class="hover:opacity-60 transition-opacity">010-8883-4163</a>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest opacity-60 block mb-4 font-sans font-bold">Instargram</span>
+                    <a href="https://www.instagram.com/7d7l7d" target="_blank" class="hover:opacity-60 transition-opacity border-b border-transparent hover:border-brand-bg">@7d7l7d</a>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest opacity-60 block mb-4 font-sans font-bold">Blog</span>
+                    <a href="https://blog.naver.com/ironyoffat2" target="_blank" class="hover:opacity-60 transition-opacity border-b border-transparent hover:border-brand-bg">Naver Blog</a>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5 text-center text-xs text-brand-paper/30 uppercase tracking-[0.3em]">
+        &copy; 2025 강기연 (KANG GI YEON). All Rights Reserved.
+    </footer>
+
+    <!-- Insight Modal -->
+    <div id="modal" class="modal-overlay fixed inset-0 z-[100] items-center justify-center px-6 bg-brand-bg/90 backdrop-blur-xl cursor-zoom-out">
+        <div class="modal-content max-w-3xl w-full bg-white/5 border border-white/10 p-12 md:p-20 rounded-3xl relative cursor-default" onclick="event.stopPropagation()">
+            <button id="close-modal" class="absolute top-8 right-8 text-brand-paper/40 hover:text-brand-accent transition-colors">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <span id="modal-date" class="text-brand-accent font-mono text-sm mb-8 block"></span>
+            <h3 id="modal-title" class="text-3xl md:text-5xl font-serif mb-12 leading-tight"></h3>
+            <p id="modal-content" class="text-xl md:text-2xl text-brand-paper/70 font-light leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Data
+        const works = [
+            { 
+                title: "토니모리 제휴 제안서", 
+                category: "Marketing Strategy", 
+                img: "proposal_thumb.png.png",
+                desc: "먹방 시 립 수정의 번거로움을 해결하는 '입술 사수 챌린지' 기획",
+                link: "tonymoly_proposal.pdf.pdf"
+            },
+            { 
+                title: "담양 국수문화축제 기획서", 
+                category: "Local Branding & Festival", 
+                img: "noodle_thumb.png.png.png",
+                desc: "지역 식문화 보존과 로컬관광 활성화를 위한 축제 브랜딩 및 콘텐츠 기획",
+                link: "noodle_festival_proposal.pdf.pdf.pdf"
+            },
+            { 
+                title: "춘향제 크라임씬 부스", 
+                category: "Space & Storytelling", 
+                img: "crime_scene.jpg.png",
+                desc: "전통 축제에 추리 서사를 결합한 몰입형 콘텐츠 기획 및 운영",
+                link: "crime_scene_proposal.pdf.pdf"
+            },
+            { 
+                title: "쌍무지개로 잇는 가족 이야기", 
+                category: "Education & Family Program", 
+                img: "rainbow_thumb.png.png.png.png",
+                desc: "문학의 상징성을 가족의 소통과 희망으로 연결하는 체험형 프로그램 기획",
+                link: "rainbow_family_proposal.pdf.pdf.pdf.pdf"
+            }
+        ];
+
+        const insights = [
+            { date: "Insight 01", title: "조연의 욕망이 서사의 엔진이 될 때", excerpt: "보편적인 주인공의 사랑 이야기보다 주변 인물의 숨겨진 동기에 주목할 때 콘텐츠는 입체성을 얻습니다. '월매'의 신분 상승 욕구를 크라임씬의 핵심 동기로 설정했듯, 저는 행간에 숨겨진 인간의 본질을 기획의 동력으로 삼습니다." },
+            { date: "Insight 02", title: "장소성은 '장터'가 아닌 '경험'에서 나온다", excerpt: "지역 축제가 지속되려면 단순한 판매를 넘어 그 공간만이 줄 수 있는 고유의 무드를 팔아야 합니다. 담양의 대나무 평상과 관방제림의 풍경을 국수 한 그릇과 연결했듯, 저는 장소의 정체성을 시각적·공간적 경험으로 설계합니다." },
+            { date: "Insight 03", title: "전략적 제휴는 서로의 '결핍'을 잇는 것", excerpt: "가장 강력한 콜라보는 브랜드의 약점이 서로의 강점을 만날 때 발생합니다. 인스타그램이 비활성화된 채널과 지속력을 입증하고 싶은 뷰티 브랜드를 연결해 '먹방 챌린지'라는 해답을 냈듯, 저는 데이터와 현상을 분석해 최적의 교차점을 찾아냅니다." }
+        ];
+
+        // Render Works
+        const worksGrid = document.getElementById('works-grid');
+        works.forEach((work, i) => {
+            const card = document.createElement('div');
+            card.className = 'group cursor-pointer reveal';
+            card.style.transitionDelay = `${i * 0.1}s`;
+            card.innerHTML = `
+                <a href="${work.link || '#'}" target="_blank" class="block">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6">
+                        <img src="${work.img}" alt="${work.title}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-brand-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-brand-bg flex items-center justify-center">
+                                <i data-lucide="external-link" class="w-5 h-5 text-brand-accent"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-brand-accent uppercase tracking-widest font-bold mb-2 block">${work.category}</span>
+                    <h4 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">${work.title}</h4>
+                    <p class="text-sm text-brand-paper/50 font-light leading-relaxed line-clamp-2">${work.desc}</p>
+                </a>
+            `;
+            worksGrid.appendChild(card);
+        });
+
+        // Render Insights
+        const insightsGrid = document.getElementById('insights-grid');
+        insights.forEach((insight, i) => {
+            const div = document.createElement('div');
+            div.className = 'group flex flex-col md:flex-row gap-8 items-baseline pb-12 border-b border-white/5 cursor-pointer reveal';
+            div.onclick = () => openModal(insight);
+            div.innerHTML = `
+                <span class="text-xs font-mono text-brand-paper/30">${insight.date}</span>
+                <div class="flex-1">
+                    <h4 class="text-2xl font-serif mb-4 group-hover:text-brand-accent transition-colors">${insight.title}</h4>
+                    <p class="text-brand-paper/50 font-light line-clamp-2">${insight.excerpt}</p>
+                </div>
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-brand-accent group-hover:border-brand-accent transition-all">
+                    <i data-lucide="chevron-down" class="w-5 h-5 -rotate-90 group-hover:text-brand-bg transition-colors"></i>
+                </div>
+            `;
+            insightsGrid.appendChild(div);
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('modal');
+        function openModal(insight) {
+            document.getElementById('modal-date').textContent = insight.date;
+            document.getElementById('modal-title').textContent = insight.title;
+            document.getElementById('modal-content').textContent = insight.excerpt;
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-modal').onclick = closeModal;
+        modal.onclick = closeModal;
+
+        // Intersection Observer for Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax & Scroll Effects for Hero
+        const heroContent = document.getElementById('hero-content');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroHeight = window.innerHeight;
+            if (scrolled < heroHeight) {
+                const opacity = 1 - (scrolled / (heroHeight * 0.5));
+                const scale = 1 - (scrolled / (heroHeight * 4));
+                heroContent.style.opacity = Math.max(0, opacity);
+                heroContent.style.transform = `scale(${Math.max(0.9, scale)})`;
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+            });
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
